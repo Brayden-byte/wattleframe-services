@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wattleframe Studio - ATS-Optimised Resume Rewriting</title>
+<style>
+  :root { --ink:#1a1a1a; --paper:#faf8f4; --accent:#b07d2b; --deep:#2c3e2d; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+  header { background:var(--deep); color:#fff; text-align:center; padding:64px 24px 56px; }
+  header h1 { font-size:2.4rem; letter-spacing:1px; }
+  header p.sub { color:#d8cfa8; margin-top:12px; font-style:italic; }
+  .bar { background:var(--accent); color:#fff; text-align:center; padding:10px; font-size:.95rem; letter-spacing:2px; text-transform:uppercase; }
+  main { max-width:880px; margin:0 auto; padding:48px 24px; }
+  h2 { color:var(--deep); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:4px; margin-bottom:20px; }
+  section { margin-bottom:56px; }
+  .tiers { display:flex; gap:24px; flex-wrap:wrap; }
+  .tier { flex:1 1 240px; border:1px solid #d9d2c4; background:#fff; padding:28px; border-radius:6px; }
+  .tier.featured { border:2px solid var(--accent); box-shadow:0 4px 14px rgba(176,125,43,.15); }
+  .tier h3 { color:var(--deep); font-size:1.2rem; }
+  .price { font-size:2rem; color:var(--accent); margin:8px 0 14px; }
+  .tier ul { list-style:none; }
+  .tier li { padding:5px 0; border-top:1px dotted #ddd; font-size:.95rem; }
+  .tier li::before { content:"+ "; color:var(--accent); font-weight:bold; }
+  .badge { display:inline-block; background:var(--accent); color:#fff; font-size:.7rem; letter-spacing:1px; padding:3px 10px; border-radius:10px; text-transform:uppercase; margin-bottom:10px; }
+  .sample { background:#fff; border:1px solid #d9d2c4; border-radius:6px; padding:24px; font-family:"Courier New", monospace; font-size:.85rem; white-space:pre-wrap; }
+  .sample .before { color:#8a6d3b; }
+  .sample .after { color:#2c3e2d; font-weight:bold; }
+  .cols { display:flex; gap:24px; flex-wrap:wrap; }
+  .cols > div { flex:1 1 300px; }
+  .label { font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:#77683f; margin-bottom:8px; }
+  .score { background:#eef3ec; border-left:4px solid var(--deep); padding:14px 18px; margin-top:18px; font-size:.95rem; }
+  .steps li { margin:10px 0 10px 20px; }
+  .contact { background:#fff; border:1px solid #d9d2c4; border-radius:6px; padding:28px; text-align:center; }
+  .payid { font-family:"Courier New",monospace; font-size:1.1rem; background:#f2ecdd; padding:10px 18px; display:inline-block; border-radius:4px; margin:10px 0; }
+  .placeholder { color:#9a8b5f; font-style:italic; }
+  footer { background:var(--deep); color:#cfc7ad; text-align:center; padding:28px; font-size:.9rem; }
+  footer strong { color:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wattleframe Studio</h1>
+  <p class="sub">ATS-optimised resume rewriting - built for Australian job seekers</p>
+</header>
+<div class="bar">24-hour turnaround &middot; human-reviewed &middot; flat pricing</div>
+
+<main>
+  <section id="why">
+    <h2>Why your resume isn't getting interviews</h2>
+    <p>Roughly three in four resumes are filtered out by applicant tracking systems (ATS) before a human ever reads them - rejected for missing keywords, tables and columns the parser can't read, or vague duty-listing bullets. We rewrite your resume so it parses cleanly and speaks the ATS's language.</p>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Resume Rewrite</h3>
+        <div class="price">$15-50</div>
+        <ul>
+          <li>Full ATS-safe restructure (single column, clean parsing)</li>
+          <li>Keyword mapping to your target job title</li>
+          <li>Weak bullets rewritten with quantified, action-led phrasing</li>
+          <li>Match score vs common ATS keywords for the role</li>
+          <li>Delivered in 24 hours, plain text + Word-friendly format</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <span class="badge">Best value</span>
+        <h3>Complete Bundle</h3>
+        <div class="price">$50-70</div>
+        <ul>
+          <li>Everything in the Resume Rewrite</li>
+          <li>Matching cover letter, tailored to one job ad</li>
+          <li>LinkedIn profile rewrite: headline, About, experience</li>
+          <li>Keyword alignment across all three documents</li>
+          <li>One free revision within 7 days</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:.9rem;color:#77683f;">Final price within each range depends on resume length and career stage - quoted up front before you pay anything.</p>
+  </section>
+
+  <section id="sample">
+    <h2>Sample rewrite</h2>
+    <div class="cols">
+      <div>
+        <div class="label">Before - duties, no keywords, no numbers</div>
+        <div class="sample">Duties included giving medication
+and checking vitals each shift
+Helped with wound care and
+dressing changes
+Tasked with writing daily notes
+in the hospital system</div>
+      </div>
+      <div>
+        <div class="label">After - action verbs, ATS keywords, quantified</div>
+        <div class="sample">Administered scheduled medication
+rounds for a 32-bed surgical ward
+[add figure: patients per shift]
+Performed wound care and complex
+dressing changes [add figure: per week]
+Documented daily patient progress
+in the electronic health record</div>
+      </div>
+    </div>
+    <div class="score"><strong>Match score example:</strong> before rewrite, 6 of 18 common ATS keywords for "Registered Nurse" present (33%). After rewrite with the keyword block and bullet fixes, that climbs toward 85%+ - every added keyword is checked with you so nothing goes in that you can't back up in an interview.</div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Email or message us your current resume (any format) and the job title you're targeting.</li>
+      <li>We confirm your flat price - no hourly billing, no surprises.</li>
+      <li>You pay by PayID or direct transfer.</li>
+      <li>Within 24 hours you receive the rewritten resume, your keyword match report, and (bundle) your cover letter and LinkedIn copy.</li>
+    </ol>
+  </section>
+
+  <section id="contact">
+    <h2>Order &amp; payment</h2>
+    <div class="contact">
+      <p><strong>Email:</strong> <span class="placeholder">[CONTACT EMAIL PLACEHOLDER]</span></p>
+      <p><strong>Phone / SMS:</strong> <span class="placeholder">[CONTACT PHONE PLACEHOLDER]</span></p>
+      <p style="margin-top:16px;"><strong>Pay by PayID:</strong></p>
+      <div class="payid"><span class="placeholder">[PAYID PLACEHOLDER - e.g. 04XX XXX XXX or name@bank]</span></div>
+      <p style="font-size:.85rem;color:#77683f;">Or direct transfer: <span class="placeholder">[BSB PLACEHOLDER] / [ACCOUNT NUMBER PLACEHOLDER] - Wattleframe Studio</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>A Wattleframe Studio service</strong><br>
+  Resumes prepared by a human reviewer using ATS-parsing tools. Fictional sample above is for illustration.
+</footer>
+</body>
+</html>

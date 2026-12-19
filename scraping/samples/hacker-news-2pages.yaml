@@ -1,0 +1,28 @@
+name: hacker-news-2pages
+start_url: https://news.ycombinator.com/
+max_items: 40
+request_delay: 1.5
+retries: 3
+timeout: 15
+format: [csv, json]
+headers:
+  User-Agent: Mozilla/5.0 (compatible; WattleframeScraper/1.0)
+list:
+  selector: "tr.athing"
+fields:
+  rank:
+    selector: "span.rank"
+    attr: text
+    strip: "."
+  title:
+    selector: "span.titleline > a"
+    attr: text
+  link:
+    selector: "span.titleline > a"
+    attr: href
+constants:
+  source: "hacker-news"
+  scraped: "2026-12-19"
+pagination:
+  next_selector: "a.morelink"
+  max_pages: 2

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wattleframe - Web Scraping &amp; Data Extraction</title>
+<style>
+  /* Print-tech terminal aesthetic. Monospace, paper-dark ink, ruled lines. */
+  :root {
+    --ink: #1c1a17;
+    --paper: #f4f1ea;
+    --rule: #1c1a17;
+    --accent: #b0521d; /* wattle gold-brown, roughened */
+    --dim: #6b6459;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Mono", "JetBrains Mono", "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  header { padding: 3.5rem 0 0; }
+  .tagline { color: var(--dim); letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+  h1 {
+    font-size: clamp(2.1rem, 6vw, 3.4rem);
+    line-height: 1.05;
+    margin: .4rem 0 1rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  h1 .tick { color: var(--accent); }
+  .lede { max-width: 34rem; font-size: 1.05rem; }
+  .rule { border: 0; border-top: 2px solid var(--rule); margin: 2.5rem 0 0; }
+  .thin { border-top: 1px solid var(--rule); }
+  section { padding: 2.2rem 0 0; }
+  h2 {
+    font-size: .85rem; letter-spacing: .14em; text-transform: uppercase;
+    margin: 0 0 1.2rem; color: var(--dim);
+  }
+  h2::before { content: "## "; color: var(--accent); }
+  p { margin: 0 0 1rem; }
+  /* Tier table: rows, not cards */
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th {
+    text-align: left; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--dim); border-bottom: 2px solid var(--rule); padding: .5rem .75rem .5rem 0;
+  }
+  td { border-bottom: 1px solid #c9c2b4; padding: .85rem .75rem .85rem 0; vertical-align: top; }
+  td.price { white-space: nowrap; font-weight: 700; color: var(--accent); font-size: 1.15rem; }
+  td:nth-child(2) { white-space: nowrap; }
+  @media (max-width: 600px) { td:nth-child(2) { white-space: normal; } }
+  td .fine { display: block; color: var(--dim); font-size: .82rem; margin-top: .25rem; }
+  /* Sample terminal block */
+  pre {
+    background: var(--ink); color: #e8e3d8; padding: 1.1rem 1.2rem;
+    overflow-x: auto; font-size: .82rem; line-height: 1.6;
+  }
+  pre .c { color: #8f8878; }
+  pre .g { color: #9dbb7a; }
+  ol { padding-left: 1.3rem; }
+  ol li { margin-bottom: .55rem; }
+  .steps { counter-reset: st; list-style: none; padding-left: 0; }
+  .steps li { padding-left: 2.4rem; position: relative; margin-bottom: 1rem; }
+  .steps li::before {
+    counter-increment: st; content: counter(st, decimal-leading-zero);
+    position: absolute; left: 0; top: .1em; color: var(--accent); font-weight: 700;
+  }
+  .steps b { display: block; }
+  .cta {
+    display: inline-block; margin-top: .5rem; padding: .8rem 1.6rem;
+    border: 2px solid var(--rule); color: var(--ink); text-decoration: none;
+    font-weight: 700; letter-spacing: .04em;
+  }
+  .cta:hover { background: var(--ink); color: var(--paper); }
+  .note { color: var(--dim); font-size: .88rem; }
+  footer {
+    margin-top: 3.5rem; border-top: 2px solid var(--rule); padding-top: 1rem;
+    font-size: .8rem; color: var(--dim); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  @media (max-width: 600px) { td, th { padding-right: .4rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tagline">Wattleframe / Data Extraction</div>
+  <h1>Need a list off a website?<br>You get a file, <span class="tick">not a project.</span></h1>
+  <p class="lede">Send me a URL and the columns you want. I write the scraper, run it,
+  clean the output, and hand you CSV or JSON within 72 hours. You also get the
+  config, so the next run is yours to keep.</p>
+</header>
+
+<hr class="rule">
+
+<section>
+  <h2>Tiers</h2>
+  <table>
+    <tr><th>Tier</th><th></th><th>What you get</th></tr>
+    <tr>
+      <td class="price">$50</td>
+      <td><b>Simple</b></td>
+      <td>One page, one list. Up to 200 rows, cleaned columns, CSV or JSON.
+          <span class="fine">e.g. a directory listing, a product grid, search results.</span></td>
+    </tr>
+    <tr>
+      <td class="price">$150</td>
+      <td><b>Multi-page</b></td>
+      <td>Paginated source, up to 2,000 rows. Retries and polite delays built in.
+          <span class="fine">e.g. every listing across 40 pages of a catalogue.</span></td>
+    </tr>
+    <tr>
+      <td class="price">$400</td>
+      <td><b>Complex</b></td>
+      <td>Multiple page types, a portal with no API, or logins you supply.
+          Includes a rerunnable config so you can refresh the data yourself.
+          <span class="fine">e.g. a members-only dashboard exported on a schedule.</span></td>
+    </tr>
+  </table>
+  <p class="note">Delivery 24-72h from confirmed order. Prices in AUD, invoiced before the run starts.</p>
+</section>
+
+<section>
+  <h2>How an order runs</h2>
+  <ol class="steps">
+    <li><b>You send the target.</b> URL plus the fields you want. A screenshot of the
+        columns works fine if you are not sure of the names.</li>
+    <li><b>I quote within a few hours.</b> If the site blocks automated access, I say so
+        before you pay anything.</li>
+    <li><b>I build and run.</b> Every request is throttled and retried; the output is
+        ASCII-clean and spot-checked against the live page.</li>
+    <li><b>You get the files.</b> CSV and JSON, plus the exact config used, yours to rerun.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>A real run</h2>
+  <p>This job pulled the top 20 stories off Hacker News. It is included in the
+  sample pack as both the config and its output.</p>
+<pre><span class="c">$ python3 scraper_service.py hacker-news-top20.yaml</span>
+job: hacker-news-top20
+[page 1] GET https://news.ycombinator.com/
+  -&gt; 30 items
+done: 20 items from 1 page(s)
+wrote: hacker-news-top20.csv
+<span class="g">1,Three bugs in Anthropic's verified parser,https://...</span>
+<span class="g">2,Anna's Archive Torrent Swarm Triage,https://...</span>
+<span class="g">3,...,https://...</span></pre>
+  <p class="note">Same tool, bigger config, handles the $400 cases. The difference is the
+  config I write for your site, not a different product.</p>
+</section>
+
+<section>
+  <h2>Start an order</h2>
+  <p>Email the URL, the fields, and your deadline. I reply with a fixed price
+  and the PayID payment details.</p>
+  <a class="cta" href="mailto:hello@wattleframe.example?subject=Scraping%20order">hello@wattleframe.example</a>
+  <p class="note">PayID: provided on invoice. Not published here.</p>
+</section>
+
+<footer>
+  <span>A Wattleframe Studio service</span>
+  <span>Australia / PayID / 24-72h delivery</span>
+</footer>
+
+</div>
+</body>
+</html>
