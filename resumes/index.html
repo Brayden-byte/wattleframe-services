@@ -5,38 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wattleframe Studio - ATS-Optimised Resume Rewriting</title>
 <style>
-  :root { --ink:#1a1a1a; --paper:#faf8f4; --accent:#b07d2b; --deep:#2c3e2d; }
+  :root { --ink:#1a1b1c; --head:#151617; --paper:#f5f2ec; --card:#fbfaf7; --tint:#f3ead9; --sage:#a9b27c; --deep:#646c3f; --terra-d:#9a3f1c; --line:#ddd6ca; --muted:#6d675e; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Georgia, "Times New Roman", serif; background:var(--paper); color:var(--ink); line-height:1.6; }
-  header { background:var(--deep); color:#fff; text-align:center; padding:64px 24px 56px; }
-  header h1 { font-size:2.4rem; letter-spacing:1px; }
-  header p.sub { color:#d8cfa8; margin-top:12px; font-style:italic; }
-  .bar { background:var(--accent); color:#fff; text-align:center; padding:10px; font-size:.95rem; letter-spacing:2px; text-transform:uppercase; }
+  body { font-family:Inter,Arial,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+  header { background:var(--card); color:var(--head); text-align:center; padding:64px 24px 56px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:2.4rem; letter-spacing:1px; color:var(--head); }
+  header p.sub { color:var(--muted); margin-top:12px; }
+  .bar { background:var(--tint); color:var(--deep); text-align:center; padding:10px; font-size:.95rem; letter-spacing:2px; text-transform:uppercase; border-bottom:1px solid var(--line); }
   main { max-width:880px; margin:0 auto; padding:48px 24px; }
-  h2 { color:var(--deep); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:4px; margin-bottom:20px; }
+  h2 { color:var(--head); border-bottom:2px solid var(--sage); display:inline-block; padding-bottom:4px; margin-bottom:20px; }
   section { margin-bottom:56px; }
   .tiers { display:flex; gap:24px; flex-wrap:wrap; }
-  .tier { flex:1 1 240px; border:1px solid #d9d2c4; background:#fff; padding:28px; border-radius:6px; }
-  .tier.featured { border:2px solid var(--accent); box-shadow:0 4px 14px rgba(176,125,43,.15); }
-  .tier h3 { color:var(--deep); font-size:1.2rem; }
-  .price { font-size:2rem; color:var(--accent); margin:8px 0 14px; }
+  .tier { flex:1 1 240px; border:1px solid var(--line); background:var(--card); padding:28px; border-radius:6px; }
+  .tier.featured { border:2px solid var(--deep); }
+  .tier h3 { color:var(--head); font-size:1.2rem; }
+  .price { font-size:2rem; color:var(--terra-d); margin:8px 0 14px; font-weight:700; }
   .tier ul { list-style:none; }
-  .tier li { padding:5px 0; border-top:1px dotted #ddd; font-size:.95rem; }
-  .tier li::before { content:"+ "; color:var(--accent); font-weight:bold; }
-  .badge { display:inline-block; background:var(--accent); color:#fff; font-size:.7rem; letter-spacing:1px; padding:3px 10px; border-radius:10px; text-transform:uppercase; margin-bottom:10px; }
-  .sample { background:#fff; border:1px solid #d9d2c4; border-radius:6px; padding:24px; font-family:"Courier New", monospace; font-size:.85rem; white-space:pre-wrap; }
-  .sample .before { color:#8a6d3b; }
-  .sample .after { color:#2c3e2d; font-weight:bold; }
+  .tier li { padding:5px 0; border-top:1px dotted var(--line); font-size:.95rem; }
+  .tier li::before { content:"+ "; color:var(--deep); font-weight:bold; }
+  .badge { display:inline-block; background:var(--deep); color:#fff; font-size:.7rem; letter-spacing:1px; padding:3px 10px; border-radius:10px; text-transform:uppercase; margin-bottom:10px; }
+  .sample { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:24px; font-family:'Courier New',monospace; font-size:.85rem; white-space:pre-wrap; color:var(--ink); }
+  .sample .before { color:var(--terra-d); }
+  .sample .after { color:var(--deep); font-weight:bold; }
   .cols { display:flex; gap:24px; flex-wrap:wrap; }
   .cols > div { flex:1 1 300px; }
-  .label { font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:#77683f; margin-bottom:8px; }
-  .score { background:#eef3ec; border-left:4px solid var(--deep); padding:14px 18px; margin-top:18px; font-size:.95rem; }
+  .label { font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .score { background:var(--tint); border-left:4px solid var(--deep); padding:14px 18px; margin-top:18px; font-size:.95rem; }
   .steps li { margin:10px 0 10px 20px; }
-  .contact { background:#fff; border:1px solid #d9d2c4; border-radius:6px; padding:28px; text-align:center; }
-  .payid { font-family:"Courier New",monospace; font-size:1.1rem; background:#f2ecdd; padding:10px 18px; display:inline-block; border-radius:4px; margin:10px 0; }
-  .placeholder { color:#9a8b5f; font-style:italic; }
-  footer { background:var(--deep); color:#cfc7ad; text-align:center; padding:28px; font-size:.9rem; }
-  footer strong { color:#fff; }
+  .contact { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:28px; text-align:center; }
+  .payid { font-family:'Courier New',monospace; font-size:1.1rem; background:var(--tint); padding:10px 18px; display:inline-block; border-radius:4px; margin:10px 0; }
+  .placeholder { color:var(--muted); font-style:italic; }
+  footer { background:var(--card); border-top:1px solid var(--line); color:var(--muted); text-align:center; padding:28px; font-size:.9rem; }
+  footer strong { color:var(--head); }
 </style>
 </head>
 <body>
@@ -79,7 +79,7 @@
         </ul>
       </div>
     </div>
-    <p style="margin-top:14px;font-size:.9rem;color:#77683f;">Final price within each range depends on resume length and career stage - quoted up front before you pay anything.</p>
+    <p style="margin-top:14px;font-size:.9rem;color:#6d675e;">Final price within each range depends on resume length and career stage - quoted up front before you pay anything.</p>
   </section>
 
   <section id="sample">
@@ -125,7 +125,7 @@ in the electronic health record</div>
       <p><strong>Phone / SMS:</strong> <span class="placeholder">[CONTACT PHONE PLACEHOLDER]</span></p>
       <p style="margin-top:16px;"><strong>Pay by PayID:</strong></p>
       <div class="payid"><span class="placeholder">[PAYID PLACEHOLDER - e.g. 04XX XXX XXX or name@bank]</span></div>
-      <p style="font-size:.85rem;color:#77683f;">Or direct transfer: <span class="placeholder">[BSB PLACEHOLDER] / [ACCOUNT NUMBER PLACEHOLDER] - Wattleframe Studio</span></p>
+      <p style="font-size:.85rem;color:#6d675e;">Or direct transfer: <span class="placeholder">[BSB PLACEHOLDER] / [ACCOUNT NUMBER PLACEHOLDER] - Wattleframe Studio</span></p>
     </div>
   </section>
 </main>

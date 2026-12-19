@@ -5,62 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wattleframe - Web Scraping &amp; Data Extraction</title>
 <style>
-  /* Print-tech terminal aesthetic. Monospace, paper-dark ink, ruled lines. */
   :root {
-    --ink: #1c1a17;
-    --paper: #f4f1ea;
-    --rule: #1c1a17;
-    --accent: #b0521d; /* wattle gold-brown, roughened */
-    --dim: #6b6459;
+    --ink: #1a1b1c;
+    --head: #151617;
+    --paper: #f5f2ec;
+    --card: #fbfaf7;
+    --tint: #f3ead9;
+    --rule: #ddd6ca;
+    --accent: #9a3f1c; /* terracotta deep */
+    --sage: #646c3f;
+    --dim: #6d675e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "IBM Plex Mono", "JetBrains Mono", "Courier New", monospace;
+    font-family: Inter, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.55;
   }
   .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
   header { padding: 3.5rem 0 0; }
-  .tagline { color: var(--dim); letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+  .tagline { color: var(--sage); letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
   h1 {
     font-size: clamp(2.1rem, 6vw, 3.4rem);
     line-height: 1.05;
     margin: .4rem 0 1rem;
     font-weight: 700;
     letter-spacing: -.02em;
+    color: var(--head);
   }
   h1 .tick { color: var(--accent); }
   .lede { max-width: 34rem; font-size: 1.05rem; }
-  .rule { border: 0; border-top: 2px solid var(--rule); margin: 2.5rem 0 0; }
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0 0; }
   .thin { border-top: 1px solid var(--rule); }
   section { padding: 2.2rem 0 0; }
   h2 {
     font-size: .85rem; letter-spacing: .14em; text-transform: uppercase;
-    margin: 0 0 1.2rem; color: var(--dim);
+    margin: 0 0 1.2rem; color: var(--dim); font-weight: 700;
   }
-  h2::before { content: "## "; color: var(--accent); }
+  h2::before { content: "## "; color: var(--sage); }
   p { margin: 0 0 1rem; }
-  /* Tier table: rows, not cards */
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   th {
     text-align: left; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--dim); border-bottom: 2px solid var(--rule); padding: .5rem .75rem .5rem 0;
+    color: var(--dim); border-bottom: 1px solid var(--rule); padding: .5rem .75rem .5rem 0;
   }
-  td { border-bottom: 1px solid #c9c2b4; padding: .85rem .75rem .85rem 0; vertical-align: top; }
+  td { border-bottom: 1px solid var(--rule); padding: .85rem .75rem .85rem 0; vertical-align: top; }
   td.price { white-space: nowrap; font-weight: 700; color: var(--accent); font-size: 1.15rem; }
   td:nth-child(2) { white-space: nowrap; }
   @media (max-width: 600px) { td:nth-child(2) { white-space: normal; } }
   td .fine { display: block; color: var(--dim); font-size: .82rem; margin-top: .25rem; }
-  /* Sample terminal block */
+  /* Code block keeps the mono aesthetic */
   pre {
-    background: var(--ink); color: #e8e3d8; padding: 1.1rem 1.2rem;
+    background: var(--card); color: var(--ink); border: 1px solid var(--rule);
+    padding: 1.1rem 1.2rem; border-radius: 6px;
     overflow-x: auto; font-size: .82rem; line-height: 1.6;
+    font-family: "IBM Plex Mono", "JetBrains Mono", "Courier New", monospace;
   }
-  pre .c { color: #8f8878; }
-  pre .g { color: #9dbb7a; }
+  pre .c { color: var(--dim); }
+  pre .g { color: var(--sage); }
   ol { padding-left: 1.3rem; }
   ol li { margin-bottom: .55rem; }
   .steps { counter-reset: st; list-style: none; padding-left: 0; }
@@ -69,16 +74,17 @@
     counter-increment: st; content: counter(st, decimal-leading-zero);
     position: absolute; left: 0; top: .1em; color: var(--accent); font-weight: 700;
   }
-  .steps b { display: block; }
+  .steps b { display: block; color: var(--head); }
   .cta {
     display: inline-block; margin-top: .5rem; padding: .8rem 1.6rem;
-    border: 2px solid var(--rule); color: var(--ink); text-decoration: none;
+    background: var(--head); color: #fff; text-decoration: none;
+    border: 2px solid var(--head); border-radius: 6px;
     font-weight: 700; letter-spacing: .04em;
   }
-  .cta:hover { background: var(--ink); color: var(--paper); }
+  .cta:hover { background: #000; border-color: #000; }
   .note { color: var(--dim); font-size: .88rem; }
   footer {
-    margin-top: 3.5rem; border-top: 2px solid var(--rule); padding-top: 1rem;
+    margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1rem;
     font-size: .8rem; color: var(--dim); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   }
   @media (max-width: 600px) { td, th { padding-right: .4rem; } }

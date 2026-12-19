@@ -5,34 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Etsy Listing SEO &amp; Product Descriptions - Wattleframe Studio</title>
 <style>
-  :root { --bg:#faf7f2; --ink:#2b2620; --accent:#b0713a; --line:#e2d9cc; --card:#fff; }
+  :root { --bg:#f5f2ec; --ink:#1a1b1c; --head:#151617; --accent:#9a3f1c; --line:#ddd6ca; --card:#fbfaf7; --tint:#f3ead9; --muted:#6d675e; }
   * { box-sizing:border-box; margin:0; }
-  body { background:var(--bg); color:var(--ink); font:16px/1.6 Georgia, "Times New Roman", serif; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 Inter,Arial,sans-serif; }
   .wrap { max-width:880px; margin:0 auto; padding:0 20px 60px; }
   header { text-align:center; padding:64px 20px 40px; border-bottom:1px solid var(--line); }
-  h1 { font-size:2.1rem; letter-spacing:-0.5px; }
-  .tagline { color:#7a6f61; margin-top:10px; font-style:italic; }
-  h2 { font-size:1.35rem; margin:48px 0 16px; border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:4px; }
+  h1 { font-size:2.1rem; letter-spacing:-0.5px; color:var(--head); }
+  .tagline { color:var(--muted); margin-top:10px; }
+  h2 { font-size:1.35rem; margin:48px 0 16px; border-bottom:2px solid #a9b27c; color:var(--head); display:inline-block; padding-bottom:4px; }
   .cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:20px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px; text-align:center; }
   .price { font-size:2rem; color:var(--accent); font-weight:bold; }
-  .unit { font-size:.85rem; color:#7a6f61; }
+  .unit { font-size:.85rem; color:var(--muted); }
   ul.feat { margin:12px 0 0 18px; text-align:left; font-size:.92rem; }
-  .mono { font-family:"Courier New", monospace; }
+  .mono { font-family:'Courier New',monospace; }
   .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
   .ba .card { text-align:left; }
   .ba h3 { font-size:.95rem; margin-bottom:10px; }
-  .before h3 { color:#a33d2f; }
-  .after h3 { color:#3d7a4f; }
-  .ba pre { white-space:pre-wrap; font-size:.8rem; line-height:1.5; font-family:"Courier New", monospace; }
-  .turn { background:#2b2620; color:#faf7f2; border-radius:10px; padding:26px 28px; margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-  .turn strong { font-size:1.4rem; color:#f0c987; }
+  .before h3 { color:var(--accent); }
+  .after h3 { color:#646c3f; }
+  .ba pre { white-space:pre-wrap; font-size:.8rem; line-height:1.5; font-family:'Courier New',monospace; color:var(--ink); }
+  .turn { background:var(--head); color:var(--bg); border-radius:10px; padding:26px 28px; margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .turn strong { font-size:1.4rem; color:#a9b27c; }
   table { width:100%; border-collapse:collapse; margin-top:16px; background:var(--card); font-size:.92rem; }
   th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
-  th { background:#f1e9dd; }
+  th { background:var(--tint); color:var(--head); }
   .payid { background:var(--card); border:1px dashed var(--accent); border-radius:10px; padding:22px; margin-top:20px; }
-  .payid code { font-size:1.1rem; }
-  footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); text-align:center; color:#7a6f61; font-size:.9rem; }
+  .payid code { font-size:1.1rem; font-family:'Courier New',monospace; background:var(--tint); padding:2px 6px; border-radius:4px; }
+  footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:.9rem; }
   @media (max-width:720px){ .cards,.ba { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -136,7 +136,7 @@ evenings..."</pre>
   <div class="payid">
     <p><strong>PayID bank transfer</strong> - payment before work starts, invoice-style receipt provided.</p>
     <p class="mono">PayID: <code>[PAYID-PLACEHOLDER]</code> &nbsp;(Name: <code>[ACCOUNT-NAME-PLACEHOLDER]</code>)</p>
-    <p style="font-size:.85rem;color:#7a6f61">Australian bank accounts only. After transfer, send your payment reference with the product info.</p>
+    <p style="font-size:.85rem;color:#6d675e">Australian bank accounts only. After transfer, send your payment reference with the product info.</p>
   </div>
 
   <h2>Fine print, plainly</h2>
