@@ -1,0 +1,24 @@
+Wattleframe IV Walls - mock chart 2 (ASCII): touch and rejection (fade setup)
+=============================================================================
+==============================================================
+
+  Price
+    |
+ 92 |                                          o <- ALERT: touched lower wall
+    |                                     \    .
+ 91 |                                      \   .  <- stop just outside wall
+    |          upper wall  ================\==#===============
+    |                                      \ #  x <- ENTER LONG on close
+ 90 |  expected move channel  ~~~~~~~~~~~~~~\#~~x~~~~~~~~~~~~~~
+    |           lower wall  =================#==x===============
+    |                                       ^  o <- ALERT: closed back
+    |                                       |       inside channel
+ 88 |                                       |
+    |                                    price spikes into the wall,
+    |                                    rejects, closes back inside
+    +------------------------------------------------------------> time
+
+  Trade: fade back up to the channel centre (~92.4 area, mid dotted line).
+  Stop: one tick below the lower wall. Target: channel centre.
+
+

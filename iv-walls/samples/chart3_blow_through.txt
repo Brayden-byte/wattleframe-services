@@ -1,0 +1,19 @@
+Wattleframe IV Walls - mock chart 3 (ASCII): the blow-through and the stop
+==========================================================================
+=====================================================================
+
+  Price
+    |
+ 94 |  ==== upper wall ================
+    | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  <- strong trend day: price
+ 92 |            /====/                   rides the wall instead of
+    |           /                        rejecting. Fade here = loss.
+ 90 |          /      -1SD wall ====
+    |  -------/      -2SD wall - - -
+    |                ^ price never even slows at 1SD on a trend day
+    +------------------------------------------------------------> time
+
+  Lesson: walls are statistical zones, not force fields. On trending days
+  price can pin to the wall or blow straight through to 2SD. That is why
+  the strategy places its stop just OUTSIDE the wall, and why the tool
+  offers optional +/-2SD outer walls so you can see the tail coming.

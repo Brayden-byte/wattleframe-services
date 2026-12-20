@@ -1,0 +1,22 @@
+Wattleframe IV Walls - mock chart 1 (ASCII): the channel and the walls
+=========================================================================
+=====================================================
+
+  Price
+    |
+100 |                                          +1SD wall price label
+    |                                       .--+--.
+    |        price rides up         /=====/  |     \=====/
+    |            __           /====/   sage +/-1SD expected move channel
+ 95 |           /  \    /====/
+    |          /    \/==/                [TERRA]=========== <- upper wall box
+    |         /                         [TERRA]=========== <- lower wall box
+ 90 |  -----./
+    |       current bar: boxes project HORIZON bars forward from here
+    +------------------------------------------------------------> time
+
+  Legend:  /====\  sage translucent channel fill (+/-1SD)
+           [TERRA] terracotta wall boxes (hard edges)
+           dotted line at current price = channel centre
+
+

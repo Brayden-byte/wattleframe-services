@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattleframe IV Walls - expected move walls for TradingView</title>
+<style>
+body{font-family:Inter,Arial,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.55;color:#1a1b1c;background:#f5f2ec}
+h1{font-size:30px;color:#151617;margin-bottom:4px}
+h2{font-size:21px;color:#151617;margin-top:34px;border-bottom:2px solid #f3ead9;padding-bottom:6px}
+a{color:#9a3f1c}
+.card{border:1px solid #ddd6ca;border-radius:8px;padding:16px 20px;margin:14px 0;background:#fbfaf7}
+.tint{background:#f3ead9}
+.price{font-weight:700;color:#9a3f1c;font-size:22px}
+pre{background:#fbfaf7;border:1px solid #ddd6ca;border-radius:6px;padding:12px;overflow-x:auto;font-size:12px;line-height:1.35}
+.tag{display:inline-block;background:#646c3f;color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px}
+.tag.terra{background:#b4532a}
+ul{margin:8px 0}
+footer{margin-top:40px;padding:16px 0;border-top:1px solid #ddd6ca;color:#6d675e;font-size:13px}
+.disclaimer{font-size:13px;color:#6d675e}
+.cta{background:#b4532a;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-block}
+</style>
+</head>
+<body>
+
+<h1>Wattleframe IV Walls</h1>
+<p><span class="tag">TradingView Pine v5</span><span class="tag terra">Launch $49</span> Know where the market's own implied volatility expects price to stop - before it gets there.</p>
+
+<div class="card tint">
+<p>Options traders know the number. Everyone else charts price blind. <b>Wattleframe IV Walls</b> takes implied volatility, converts it into a +/-1SD expected move, and draws the channel and its walls straight onto your TradingView chart - projected forward, auto-updating, with alerts the moment price touches a wall or rejects back inside.</p>
+<p><span class="price">$49</span> - launch price, one-time, includes updates.</p>
+<p><a class="cta" href="#buy">Get Wattleframe IV Walls</a></p>
+</div>
+
+<h2>What it does</h2>
+<div class="card">
+<ul>
+<li><b>Expected move channel, auto-drawn.</b> A translucent sage +/-1SD channel projected `horizon` bars forward from the current price, scaled as IV x sqrt(time).</li>
+<li><b>Walls with hard edges.</b> Terracotta boxes at the upper and lower expected-move boundaries. Optional dashed +/-2SD outer walls show the tail.</li>
+<li><b>Two IV modes, honestly documented.</b> "Auto" estimates IV from the symbol's realised volatility (Pine cannot read an option chain - we say so up front). "Manual" takes the ATM IV % from your broker or any options chain, which is the mode we recommend when you have a live figure.</li>
+<li><b>Alerts on the events that matter.</b> Touch of the upper wall, touch of the lower wall, and the close back inside the channel - the rejection signal for the fade trade.</li>
+<li><b>OI reminder.</b> Optional note prompting you to check open interest at the nearest strikes around each wall - expected move walls often line up with heavy OI.</li>
+</ul>
+</div>
+
+<h2>The charts</h2>
+<p>ASCII mock-ups of exactly what you will see on the chart:</p>
+<div class="card">
+<p><b>1. The channel and the walls</b></p>
+<pre>
+  Price
+    |
+100 |                                          +1SD wall price label
+    |                                       .--+--.
+    |        price rides up         /=====/  |     \=====/
+    |            __           /====/   sage +/-1SD expected move channel
+ 95 |           /  \    /====/
+    |          /    \/==/                [TERRA]=========== &lt;- upper wall box
+    |         /                         [TERRA]=========== &lt;- lower wall box
+ 90 |  -----./
+    |       current bar: boxes project HORIZON bars forward from here
+    +------------------------------------------------------------&gt; time
+</pre>
+</div>
+<div class="card">
+<p><b>2. Touch and rejection - the fade setup (long side)</b></p>
+<pre>
+  Price
+    |
+ 92 |                                          o &lt;- ALERT: touched lower wall
+    |                                     \    .
+ 91 |                                      \   .  &lt;- stop just outside wall
+    |          upper wall  ================\==#===============
+    |                                      \ #  x &lt;- ENTER LONG on close
+ 90 |  expected move channel  ~~~~~~~~~~~~~~\#~~x~~~~~~~~~~~~~~
+    |           lower wall  =================#==x===============
+    |                                       ^  o &lt;- ALERT: closed back
+    |                                       |       inside channel
+ 88 |                                       |
+    +------------------------------------------------------------&gt; time
+</pre>
+</div>
+<div class="card">
+<p><b>3. The blow-through - why the stop lives outside the wall</b></p>
+<pre>
+  Price
+    |
+ 94 |  ==== upper wall ================
+    | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  &lt;- strong trend day: price
+ 92 |            /====/                   rides the wall instead of
+    |           /                        rejecting. Fade here = loss.
+ 90 |          /      -1SD wall ====
+    |  -------/      -2SD wall - - -
+    +------------------------------------------------------------&gt; time
+</pre>
+</div>
+
+<h2>The alerts</h2>
+<div class="card">
+<ul>
+<li><b>Price touched upper wall</b> - high reached the upper 1SD boundary for the first time. Fade candidate, short bias.</li>
+<li><b>Price touched lower wall</b> - low reached the lower 1SD boundary. Fade candidate, long bias.</li>
+<li><b>Closed back inside channel (rejection)</b> - previous bar closed outside, this bar closed back in. The confirmation for the fade-back-to-centre trade.</li>
+</ul>
+<p>Set up in two clicks: Alt+A, pick "Wattleframe IV Walls" as the condition, choose the signal, done. Levels update automatically as price and volatility move - nothing to redraw.</p>
+</div>
+
+<h2>The strategy it supports</h2>
+<div class="card">
+<ol>
+<li>Alert fires: price touches a wall (a full standard deviation of travel, per the market's own implied volatility).</li>
+<li>Confirmation: the next bar or two closes back inside the channel.</li>
+<li>Enter the fade toward the channel centre line.</li>
+<li>Stop goes just <i>outside</i> the wall - if price keeps going through the expected move, the thesis is wrong.</li>
+<li>Optional confluence: check open interest at the strikes nearest the wall.</li>
+</ol>
+</div>
+
+<h2>Install in 60 seconds</h2>
+<div class="card">
+<ol>
+<li>Open a chart on tradingview.com.</li>
+<li>Open the Pine Editor panel at the bottom.</li>
+<li>Paste the iv_walls.pine source (delivered on purchase), click Save, then Add to chart.</li>
+<li>Set your IV mode (Manual recommended - enter your symbol's ATM IV %), pick a horizon that matches your option expiry, create your alerts.</li>
+</ol>
+<p>Full input-by-input documentation comes in the README.</p>
+</div>
+
+<h2>FAQ</h2>
+<div class="card">
+<p><b>Does this read my broker's option chain?</b><br>No - Pine Script cannot access option chain data. Manual mode takes the ATM implied volatility percent you type in (from your broker or any chain); Auto mode estimates IV from the symbol's realised volatility. We document both modes plainly so you know exactly what is being drawn.</p>
+<p><b>Which timeframe should I use?</b><br>Daily or 4-hour for swing fades. The horizon input is in bars, so match it to the option expiration you trade: 20 bars on a daily chart is roughly one month.</p>
+<p><b>Does it work on crypto / forex / indices?</b><br>It works on anything with a price series. IV context is most meaningful on underlyings with listed options - indices, large-cap equities, major ETFs.</p>
+<p><b>What is the win rate?</b><br>We do not publish one, because we have no independently verified backtest to quote. Results depend on market conditions: in strong trends price can ride a wall for days and fade signals lose. The tool shows you the statistically expected range; the trading decisions are yours.</p>
+<p><b>Is this financial advice?</b><br>No. It is a charting and alerting tool.</p>
+<p><b>What do I get for $49?</b><br>The Pine v5 indicator source, the full README, and free updates to this script. One-time payment, delivered by email.</p>
+</div>
+
+<h2 id="buy">Get it</h2>
+<div class="card tint">
+<p><span class="price">$49</span> launch price - one-time, no subscription.</p>
+<p>Pay by <b>PayID</b>: <i>[PayID placeholder - contact us to purchase and we will send payment details]</i></p>
+<p>After payment, email your TradingView username and we will send the script source and README, or share it as an invite-only script to your account.</p>
+</div>
+
+<h2>Disclaimer</h2>
+<p class="disclaimer">Wattleframe IV Walls is a visualisation and alerting tool. It draws statistically derived expected-move levels; it does not predict anything and it does not guarantee outcomes. Trading involves risk. Past performance does not guarantee future results. Not financial advice.</p>
+
+<footer>
+A Wattleframe Studio product. Payment by PayID / direct transfer. No lock-in.
+</footer>
+
+</body>
+</html>
+<h3 style="font-family:Inter,Arial,sans-serif;color:#151617">Expected move channel with upper/lower walls</h3>
+<pre style="background:#fbfaf7;border:1px solid #ddd6ca;border-radius:8px;padding:12px;overflow-x:auto;font-family:monospace;font-size:11px;line-height:1.25">Wattleframe IV Walls - mock chart 1 (ASCII): the channel and the walls
+=========================================================================
+=====================================================
+
+  Price
+    |
+100 |                                          +1SD wall price label
+    |                                       .--+--.
+    |        price rides up         /=====/  |     \=====/
+    |            __           /====/   sage +/-1SD expected move channel
+ 95 |           /  \    /====/
+    |          /    \/==/                [TERRA]=========== &lt;- upper wall box
+    |         /                         [TERRA]=========== &lt;- lower wall box
+ 90 |  -----./
+    |       current bar: boxes project HORIZON bars forward from here
+    +------------------------------------------------------------> time
+
+  Legend:  /====\  sage translucent channel fill (+/-1SD)
+           [TERRA] terracotta wall boxes (hard edges)
+           dotted line at current price = channel centre
+
+
+</pre>
+<h3 style="font-family:Inter,Arial,sans-serif;color:#151617">Wall touch, rejection close back inside = entry</h3>
+<pre style="background:#fbfaf7;border:1px solid #ddd6ca;border-radius:8px;padding:12px;overflow-x:auto;font-family:monospace;font-size:11px;line-height:1.25">Wattleframe IV Walls - mock chart 2 (ASCII): touch and rejection (fade setup)
+=============================================================================
+==============================================================
+
+  Price
+    |
+ 92 |                                          o &lt;- ALERT: touched lower wall
+    |                                     \    .
+ 91 |                                      \   .  &lt;- stop just outside wall
+    |          upper wall  ================\==#===============
+    |                                      \ #  x &lt;- ENTER LONG on close
+ 90 |  expected move channel  ~~~~~~~~~~~~~~\#~~x~~~~~~~~~~~~~~
+    |           lower wall  =================#==x===============
+    |                                       ^  o &lt;- ALERT: closed back
+    |                                       |       inside channel
+ 88 |                                       |
+    |                                    price spikes into the wall,
+    |                                    rejects, closes back inside
+    +------------------------------------------------------------> time
+
+  Trade: fade back up to the channel centre (~92.4 area, mid dotted line).
+  Stop: one tick below the lower wall. Target: channel centre.
+
+
+</pre>
+<h3 style="font-family:Inter,Arial,sans-serif;color:#151617">Honest case: trend day blows through the wall</h3>
+<pre style="background:#fbfaf7;border:1px solid #ddd6ca;border-radius:8px;padding:12px;overflow-x:auto;font-family:monospace;font-size:11px;line-height:1.25">Wattleframe IV Walls - mock chart 3 (ASCII): the blow-through and the stop
+==========================================================================
+=====================================================================
+
+  Price
+    |
+ 94 |  ==== upper wall ================
+    | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  &lt;- strong trend day: price
+ 92 |            /====/                   rides the wall instead of
+    |           /                        rejecting. Fade here = loss.
+ 90 |          /      -1SD wall ====
+    |  -------/      -2SD wall - - -
+    |                ^ price never even slows at 1SD on a trend day
+    +------------------------------------------------------------> time
+
+  Lesson: walls are statistical zones, not force fields. On trending days
+  price can pin to the wall or blow straight through to 2SD. That is why
+  the strategy places its stop just OUTSIDE the wall, and why the tool
+  offers optional +/-2SD outer walls so you can see the tail coming.
+</pre>
